@@ -62,6 +62,7 @@ protected :
 private :
 	//URLCtrl _emailLink;
 	URLCtrl _pageLink;
+	URLCtrl _youtubeLink; // [by andrey gubin] YouTube channel link in the About box
 	HICON _hIcon = nullptr;
 };
 
