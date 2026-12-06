@@ -9545,7 +9545,7 @@ void NppParameters::buildGupParams(std::wstring& params)
 
 	// [by andrey gubin] Certificate verification of the update XML and the downloaded
 	// installer is disabled: updates now come from
-	// https://raw.githubusercontent.com/susovichsasu-ui/notepad-plus-plus-gubin/main/updater/update.xml
+	// https://raw.githubusercontent.com/Andrey-Gubin-576/notepad-plus-plus-gubin/main/updater/update.xml
 	// (plain XML, unsigned) and the installers built in this repository are unsigned.
 	// The download domain is still restricted by FORCED_DOWNLOAD_DOMAIN.
 	params += L" -errLogPath=";

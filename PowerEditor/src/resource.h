@@ -30,8 +30,8 @@
 
 //**********************************************************
 
-#define INFO_URL L"https://raw.githubusercontent.com/susovichsasu-ui/notepad-plus-plus-gubin/main/updater/update.xml"
-#define FORCED_DOWNLOAD_DOMAIN L"https://github.com/susovichsasu-ui/notepad-plus-plus-gubin/releases/download/"
+#define INFO_URL L"https://raw.githubusercontent.com/Andrey-Gubin-576/notepad-plus-plus-gubin/main/updater/update.xml"
+#define FORCED_DOWNLOAD_DOMAIN L"https://github.com/Andrey-Gubin-576/notepad-plus-plus-gubin/releases/download/"
 
 
 #ifndef IDC_STATIC
