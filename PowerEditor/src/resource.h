@@ -30,8 +30,8 @@
 
 //**********************************************************
 
-#define INFO_URL L"https://notepad-plus-plus.org/update/getDownloadUrl.php"
-#define FORCED_DOWNLOAD_DOMAIN L"https://github.com/notepad-plus-plus/notepad-plus-plus/"
+#define INFO_URL L"https://raw.githubusercontent.com/susovichsasu-ui/notepad-plus-plus-gubin/main/updater/update.xml"
+#define FORCED_DOWNLOAD_DOMAIN L"https://github.com/susovichsasu-ui/notepad-plus-plus-gubin/releases/download/"
 
 
 #ifndef IDC_STATIC

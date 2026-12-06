@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Update feed for Notepad++ build "by andrey gubin".
+    GUP.exe (launched by Notepad++) fetches this file and gets:
+      NeedToBeUpdated: "no" = no update; change to "yes" to offer an update.
+      Version:         the version offered (X.Y.Z).
+      Location:        direct URL of the new installer (must start with
+                       FORCED_DOWNLOAD_DOMAIN: https://github.com/susovichsasu-ui/notepad-plus-plus-gubin/releases/download/)
+
+    How to publish a new build:
+      1. Upload the new installer as a release asset (tag vX.Y.Z-gubin).
+      2. Set NeedToBeUpdated to "yes", update Version and Location below.
+-->
+<GUP>
+	<NeedToBeUpdated>no</NeedToBeUpdated>
+	<Version>8.9.9.1</Version>
+	<Location>https://github.com/susovichsasu-ui/notepad-plus-plus-gubin/releases/download/v8.9.9.1-gubin/npp.8.9.9.1.Installer.x64.exe</Location>
+</GUP>

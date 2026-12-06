@@ -9543,36 +9543,11 @@ void NppParameters::buildGupParams(std::wstring& params)
 	params += L" -forceDomain=";
 	params += FORCED_DOWNLOAD_DOMAIN;
 
-	SecurityGuard sgd;
-
-	//
-	// Verify integrity & authenticiy of server-returned XML (XMLDsig) 
-	//
-
-	params += L" -chkCert4InfoXML";
-
-	params += L" -chkCertKeyId4XML=";
-	params += sgd.signer_key_id();
-
-	//
-	// Verify integrity & authenticiy of the downloaded installer
-	//
-
-	params += L" -chkCertSig=yes";
-
-	params += L" -chkCertRevoc";
-	params += L" -chkCertTrustChain";
-
-	params += L" -chkCertName=";
-	params += sgd.signer_display_name();
-
-	params += L" -chkCertSubject=\"";
-	params += stringReplace(sgd.signer_subject(), L"\"", L"{QUOTE}");
-	params += L"\"";
-
-	params += L" -chkCertKeyId=";
-	params += sgd.signer_key_id();
-
+	// [by andrey gubin] Certificate verification of the update XML and the downloaded
+	// installer is disabled: updates now come from
+	// https://raw.githubusercontent.com/susovichsasu-ui/notepad-plus-plus-gubin/main/updater/update.xml
+	// (plain XML, unsigned) and the installers built in this repository are unsigned.
+	// The download domain is still restricted by FORCED_DOWNLOAD_DOMAIN.
 	params += L" -errLogPath=";
 	params += L"\"%LOCALAPPDATA%\\Notepad++\\log\\securityError.log\"";
 }
