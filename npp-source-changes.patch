@@ -1,0 +1,116 @@
+diff --git a/PowerEditor/gcc/makefile b/PowerEditor/gcc/makefile
+index 3f38aa9..ff7e510 100644
+--- a/PowerEditor/gcc/makefile
++++ b/PowerEditor/gcc/makefile
+@@ -40,7 +40,7 @@ SCINTILLA_TARGET := libscintilla.a
+ LEXILLA_DIRECTORY := ../../lexilla
+ LEXILLA_TARGET := liblexilla.a
+ 
+-ifeq ($(CXX),clang++)
++ifneq ($(findstring clang++,$(CXX)),)
+   CXX := $(CROSS_COMPILE)clang++
+   SCI_CLANG := 1
+   COMPILER_SUFFIX := clang.
+diff --git a/PowerEditor/installer/nppSetup.nsi b/PowerEditor/installer/nppSetup.nsi
+index dcc6a62..5b8333b 100644
+--- a/PowerEditor/installer/nppSetup.nsi
++++ b/PowerEditor/installer/nppSetup.nsi
+@@ -39,15 +39,15 @@ Var winSysDir
+ !include "nsisInclude\uninstall.nsh"
+ 
+ !ifdef ARCH64
+-OutFile ".\build\npp.${APPVERSION}.Installer.x64.exe"
++OutFile ".\release\npp.${APPVERSION}.Installer.x64.exe"
+ !else ifdef ARCHARM64
+-OutFile ".\build\npp.${APPVERSION}.Installer.arm64.exe"
++OutFile ".\release\npp.${APPVERSION}.Installer.arm64.exe"
+ !else
+-OutFile ".\build\npp.${APPVERSION}.Installer.exe"
++OutFile ".\release\npp.${APPVERSION}.Installer.exe"
+ !endif
+ 
+ ; Sign uninstaller
+-!uninstfinalize  'sign-installers.bat "%1"' = 0     ; %1 is replaced by the uninstaller exe to be signed.
++; !uninstfinalize  'sign-installers.bat "%1"' = 0     ; code signing disabled (by andrey gubin build)
+ 
+ ; ------------------------------------------------------------------------
+ ; Version Information
+diff --git a/PowerEditor/installer/nsisInclude/globalDef.nsh b/PowerEditor/installer/nsisInclude/globalDef.nsh
+index 108766a..c30047b 100644
+--- a/PowerEditor/installer/nsisInclude/globalDef.nsh
++++ b/PowerEditor/installer/nsisInclude/globalDef.nsh
+@@ -65,7 +65,7 @@
+ !define MEMENTO_REGISTRY_KEY ${UNINSTALL_REG_KEY}
+ 
+ ; Main Install settings
+-Name "${APPNAMEANDVERSION}"
++Name "${APPNAMEANDVERSION} by andrey gubin"
+ 
+ InstallDir "$PROGRAMFILES\${APPNAME}"
+ 
+diff --git a/PowerEditor/src/Notepad_plus.rc b/PowerEditor/src/Notepad_plus.rc
+index 66486af..04504fb 100644
+--- a/PowerEditor/src/Notepad_plus.rc
++++ b/PowerEditor/src/Notepad_plus.rc
+@@ -64,7 +64,6 @@ IDI_CHAMELEON_DM                ICON      "icons/dark/about/chameleon.ico"
+ //IDI_SAMESEXMARRIAGE           ICON      "icons/same-sexMarriageTaiwan.ico"
+ //IDI_TAIWANSSOVEREIGNTY        ICON      "icons/standard/about/logo_taiwan-grey.ico"
+ //IDI_TAIWANSSOVEREIGNTY_DM     ICON      "icons/dark/about/logo_taiwan-grey.ico"
+-//IDI_WITHUKRAINE               ICON      "icons/standard/about/withUkraine.ico"
+ IDI_ICONABSENT                  ICON      "icons/iconAbsent.ico"
+ 
+ //
+@@ -1401,7 +1400,6 @@ BEGIN
+     //LTEXT           "Boycott Beijing 2022",IDC_AUTHOR_NAME,85,38,80,8
+     //LTEXT           "Declare variables, not war",IDC_AUTHOR_NAME,85,38,100,8
+     //LTEXT           "Make Apps, not war",IDC_AUTHOR_NAME,85,38,100,8
+-    //LTEXT           "Stand Up For Ukraine",IDC_AUTHOR_NAME,85,38,100,8
+     //LTEXT           "Unhappy Users' Edition",IDC_AUTHOR_NAME,85,38,100,8
+     //LTEXT           "Happy Users' Edition",IDC_AUTHOR_NAME,85,38,100,8
+     //LTEXT           "I want to get a refund",IDC_HOME_ADDR,85,48,126,8
+@@ -1410,7 +1408,6 @@ BEGIN
+ 	//LTEXT           "Support Taiwan's Sovereignty", IDC_AUTHOR_NAME, 85, 38, 120, 10
+ 	//LTEXT           "支持台灣獨立", IDC_AUTHOR_NAME, 85, 38, 120, 10
+ 	//LTEXT           "Support Taiwan's return to the UN", IDC_AUTHOR_NAME, 85, 38, 130, 10
+-	//LTEXT           "We are with Ukraine", IDC_AUTHOR_NAME, 85, 38, 130, 10
+ 	//LTEXT           "Tiananmen Massacre Commemoration", IDC_AUTHOR_NAME, 85, 38, 150, 10
+     //LTEXT           "Slava Ukraini", IDC_AUTHOR_NAME, 85, 38, 150, 10
+     LTEXT            "Home:",IDC_STATIC,21,58,47,8
+diff --git a/PowerEditor/src/WinControls/AboutDlg/AboutDlg.cpp b/PowerEditor/src/WinControls/AboutDlg/AboutDlg.cpp
+index 7df9580..68fa897 100644
+--- a/PowerEditor/src/WinControls/AboutDlg/AboutDlg.cpp
++++ b/PowerEditor/src/WinControls/AboutDlg/AboutDlg.cpp
+@@ -153,9 +153,7 @@ intptr_t CALLBACK AboutDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM lPar
+ 			//_pageLink.create(::GetDlgItem(_hSelf, IDC_HOME_ADDR), L"https://notepad-plus-plus.org/news/v844-happy-users-edition/";
+             //_pageLink.create(::GetDlgItem(_hSelf, IDC_HOME_ADDR), L"https://notepad-plus-plus.org/news/v86-20thyearanniversary";
+             //_pageLink.create(::GetDlgItem(_hSelf, IDC_AUTHOR_NAME), L"https://notepad-plus-plus.org/news/v87-about-taiwan/");
+-			//_pageLink.create(::GetDlgItem(_hSelf, IDC_AUTHOR_NAME), L"https://notepad-plus-plus.org/news/v881-we-are-with-ukraine/");
+ 			//_pageLink.create(::GetDlgItem(_hSelf, IDC_AUTHOR_NAME), L"https://notepad-plus-plus.org/news/v8964-released/");
+-			//_pageLink.create(::GetDlgItem(_hSelf, IDC_AUTHOR_NAME), L"https://notepad-plus-plus.org/news/v897-slava-ukraini/");
+             
+ 			_pageLink.init(_hInst, _hSelf);
+ 			_pageLink.create(::GetDlgItem(_hSelf, IDC_HOME_ADDR), L"https://notepad-plus-plus.org/");
+@@ -205,7 +203,6 @@ intptr_t CALLBACK AboutDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM lPar
+ 			if (_hIcon == nullptr)
+ 			{
+ 				DPIManagerV2::loadIcon(_hInst, MAKEINTRESOURCE(NppDarkMode::isEnabled() ? IDI_CHAMELEON_DM : IDI_CHAMELEON), iconSize, iconSize, &_hIcon);
+-				//DPIManagerV2::loadIcon(_hInst, MAKEINTRESOURCE(IDI_WITHUKRAINE), iconSize, iconSize, &_hIcon);
+ 				//DPIManagerV2::loadIcon(_hInst, MAKEINTRESOURCE(NppDarkMode::isEnabled() ? IDI_TAIWANSSOVEREIGNTY_DM : IDI_TAIWANSSOVEREIGNTY), iconSize, iconSize, &_hIcon);
+ 			}
+ 
+diff --git a/PowerEditor/src/icons/standard/about/withUkraine.ico b/PowerEditor/src/icons/standard/about/withUkraine.ico
+deleted file mode 100644
+index a26fcc3..0000000
+Binary files a/PowerEditor/src/icons/standard/about/withUkraine.ico and /dev/null differ
+diff --git a/PowerEditor/src/resource.h b/PowerEditor/src/resource.h
+index 07291b5..20c0650 100644
+--- a/PowerEditor/src/resource.h
++++ b/PowerEditor/src/resource.h
+@@ -47,7 +47,6 @@
+ //#define IDI_SAMESEXMARRIAGE      102
+ //#define IDI_TAIWANSSOVEREIGNTY     105
+ //#define IDI_TAIWANSSOVEREIGNTY_DM  106
+-//#define IDI_WITHUKRAINE            105
+ #define IDR_RT_MANIFEST            103
+ #define IDI_ICONABSENT             104
+ 

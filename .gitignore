@@ -1,0 +1,7 @@
+# локальные артефакты сборки / staging для установщика
+PowerEditor/bin/
+PowerEditor/bin.*/
+PowerEditor/bin.*.build/
+PowerEditor/installer/release/
+PowerEditor/installer/build/
+*.pyc
